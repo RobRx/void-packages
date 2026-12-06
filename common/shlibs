@@ -464,7 +464,7 @@ libphysfs.so.1 physfs-2.0.0_1
 libSDL_ttf-2.0.so.0 SDL_ttf-2.0.9_1
 libparted.so.2 libparted-3.1_1
 libparted-fs-resize.so.0 libparted-3.1_1
-libntfs-3g.so.90 ntfs-3g-2026.7.7_1
+libntfs-3g.so.92 ntfs-3g-2026.11.23_1
 libruby.so.3.4 ruby-3.4.5_1
 libada.so.3 ada-3.1.0_1
 librw.so.0 rankwidth-0.9_1
@@ -512,6 +512,12 @@ libicudata.so.78 libicu78-78_1
 libicutu.so.78 libicu78-78_1
 libicuuc.so.78 libicu78-78_1
 libicutest.so.78 libicu78-78_1
+libicuio.so.79 libicu79-79.1_1
+libicui18n.so.79 libicu79-79.1_1
+libicudata.so.79 libicu79-79.1_1
+libicutu.so.79 libicu79-79.1_1
+libicuuc.so.79 libicu79-79.1_1
+libicutest.so.79 libicu79-79.1_1
 libaspell.so.15 libaspell-0.60.8_2
 libpspell.so.15 libaspell-0.60.8_2
 libenchant-2.so.2 enchant2-2.2.3_1
@@ -572,10 +578,10 @@ libicalss.so.3 libical-3.0.4_1
 libicalss_cxx.so.3 libical-3.0.4_1
 libicalvcal.so.3 libical-3.0.4_1
 libical-glib.so.3 libical-3.0.4_1
-libcamel-1.2.so.64 evolution-data-server-3.46.0_1
+libcamel-1.2.so.67 evolution-data-server-3.60.2_1
 libebackend-1.2.so.11 evolution-data-server-3.46.0_1
 libebook-1.2.so.21 evolution-data-server-3.46.0_1
-libebook-contacts-1.2.so.4 evolution-data-server-3.46.0_1
+libebook-contacts-1.2.so.5 evolution-data-server-3.60.2_1
 libecal-2.0.so.3 evolution-data-server-3.52.0_1
 libedata-book-1.2.so.27 evolution-data-server-3.46.0_1
 libedataserver-1.2.so.27 evolution-data-server-3.46.0_1
@@ -1009,7 +1015,7 @@ libwapcaplet.so.0 libwapcaplet-0.1.0_1
 libcss.so.0 libcss-0.1.1_1
 libhubbub.so.0 libhubbub-0.1.1_1
 libhs.so.5 vectorscan-5.4.11_1
-liblutok.so.3 lutok-0.4_1
+liblutok.so.4 lutok-0.7.1_1
 libmtdev.so.1 mtdev-1.1.2_1
 libcryptsetup.so.12 libcryptsetup-2.3.4_2
 libgusb.so.2 libgusb-0.1.3_1
@@ -1855,9 +1861,9 @@ libQt5SerialBus.so.5 qt5-serialbus-5.15.2_3
 libQt5SerialPort.so.5 qt5-serialport-5.15.2_3
 libQt5Svg.so.5 qt5-svg-5.15.2_3
 libQt5CLucene.so.5 qt5-tools-5.15.2_3
-libQt5Help.so.5 qt5-tools-5.15.2_3
-libQt5Designer.so.5 qt5-tools-5.15.2_3
-libQt5DesignerComponents.so.5 qt5-tools-5.15.2_3
+libQt5Help.so.5 qt5-help-5.15.11_6
+libQt5Designer.so.5 qt5-designer-5.15.11_6
+libQt5DesignerComponents.so.5 qt5-designer-5.15.11_6
 libQt5WaylandClient.so.5 qt5-wayland-5.15.2_3
 libQt5WaylandCompositor.so.5 qt5-wayland-5.15.2_3
 libQt5WebChannel.so.5 qt5-webchannel-5.15.2_3
@@ -1996,7 +2002,7 @@ libKF6Syndication.so.6 kf6-syndication-6.19.0_1
 libKF6SyntaxHighlighting.so.6 kf6-syntax-highlighting-6.19.0_1
 libKF6ThreadWeaver.so.6 kf6-threadweaver-6.19.0_1
 # KDE Plasma
-KDE_Plasma.6.8.3 kde-plasma-base-6.8.3_1
+KDE_Plasma.6.8.4 kde-plasma-base-6.8.4_1
 libKQuickImageEditor.so.1 kquickimageeditor-0.6.0_1
 libKNightTime.so.0 knighttime-6.5.1_1
 libklookandfeel.so.6 plasma-workspace-6.5.1_1
@@ -2165,11 +2171,12 @@ libpolkit-qt6-core-1.so.1 polkit-qt6-0.200.0_1
 libpolkit-qt6-gui-1.so.1 polkit-qt6-0.200.0_1
 libpolkit-qt6-agent-1.so.1 polkit-qt6-0.200.0_1
 libfm-qt.so.14 libfm-qt5-1.4.0_1
-libfm-qt6.so.17 libfm-qt-2.3.0_1
+libfm-qt6.so.18 libfm-qt-2.5.0_1
 libqtermwidget5.so.1 qtermwidget-1.0.0_1
 libqtermwidget6.so.2 qtermwidget-qt6-2.0.0_1
 libmd4c.so.0 libmd4c-0.4.8_1
 libmd4c-html.so.0 libmd4c-html-0.4.8_1
+libmd4qt.so.5.5 md4qt-5.5.0_1
 libQt6Core.so.6 qt6-core-6.11.1_1
 libQt_6_PRIVATE_API.6.11.2 qt6-core-6.11.2_1
 libQt6OpenGL.so.6 qt6-gui-6.11.1_1
@@ -2996,7 +3003,7 @@ libKDb3.so.4 kdb-3.1.0_1
 libKPropertyWidgets3.so.4 kproperty-3.1.0_1
 libKPropertyCore3.so.4 kproperty-3.1.0_1
 libKReport3.so.4 kreport-3.1.0_1
-libbotan-3.so.12 botan-3.12.0_1
+libbotan-3.so.14 botan-3.14.1_1
 libswipl.so.11 swi-prolog-11.0.0_1
 libpcre2-16.so.0 libpcre2-10.22_1
 libpcre2-32.so.0 libpcre2-10.22_1
@@ -3072,7 +3079,7 @@ libomxvideosched.so.0 libomxil-bellagio-0.9.3_1
 libnss_libvirt_guest.so.2 libvirt-3.1.0_1
 libvirt-admin.so.0 libvirt-3.1.0_1
 libnss_libvirt.so.2 libvirt-3.1.0_1
-libassimp.so.5 libassimp-5.0.0_1
+libassimp.so.6 libassimp-6.0.6_1
 libdouble-conversion.so.3 double-conversion-3.1.5_1
 libspectrum.so.8 libspectrum-1.2.2_1
 libbearssl.so.0 bearssl-0.3_1
@@ -4660,7 +4667,7 @@ libngtcp2.so.16 ngtcp2-1.13.0_1
 libngtcp2_crypto_ossl.so.0 ngtcp2-1.13.0_1
 libprom.so prometheus-client-c-0.1.3_1
 libqlementine.so.1 qlementine-1.2.2_1
-libdatovka.so.8 libdatovka-0.7.0_1
+libdatovka.so.11 libdatovka-0.8.0_1
 libhyprutils.so.10 hyprutils-0.11.0_1
 libblake3.so.0 libblake3-1.8.2_1
 libsexp.so.1 sfsexp-1.4.1_1
@@ -4695,3 +4702,4 @@ libcgif.so.0 cgif-0.5.3_1
 libdsk.so.5 libdsk-1.5.22_1
 libblend2d.so libblend2d-0.21.2_1
 libqjs.so.0 libquickjs-ng-0.18.0_1
+libsstp_api-0.so sstp-client-1.0.20_1
