@@ -1,0 +1,61 @@
+# Template file for 'libcups3'
+pkgname=libcups3
+version=3.0.5
+revision=1
+wrksrc="libcups-${version}"
+build_style=gnu-configure
+configure_args+=" --libdir=/usr/lib --with-tls=openssl --with-dnssd=avahi
+ --with-pdfrip=pdftoppm"
+make_install_args="BUILDROOT=${DESTDIR}"
+hostmakedepends="pkg-config"
+makedepends="avahi-libs-devel libpng-devel openssl-devel pdfio-devel
+ poppler-utils zlib-devel"
+short_desc="CUPS v3 client library for driverless IPP printing"
+maintainer="RobRx <fzvoyxzlqhbi@posteo.de>"
+license="Apache-2.0 WITH custom:GPL-2.0-LGPL-2.0-Exception"
+homepage="https://github.com/OpenPrinting/libcups"
+distfiles="https://github.com/OpenPrinting/libcups/releases/download/v${version}/libcups-${version}-source.tar.gz"
+checksum=ac7518fcdf363f55b2b5962fc9acea9c978ee535b80952b5886804d6a23f9159
+# The "make test" suite starts local client/server services and needs
+# loopback networking, which is unreliable in the xbps-src chroot:
+make_check="skip"
+
+do_install() {
+	make DESTDIR=${DESTDIR} BUILDROOT=${DESTDIR} install
+}
+
+post_install() {
+	vlicense LICENSE
+	vlicense NOTICE
+	# HTML documentation is not tracked by any subpackage:
+	rm -rf ${DESTDIR}/usr/share/doc
+}
+
+# Runtime library only, so programs linking libcups3 don't have to pull
+# in poppler-utils:
+libcups3_package() {
+	short_desc+=" - shared runtime library"
+	pkg_install() {
+		vmove "usr/lib/*.so.*"
+	}
+}
+
+libcups3-tools_package() {
+	short_desc+=" - IPP utilities (ipptool, ippfind, ippeveprinter, ipptransform)"
+	depends="poppler-utils pdfio"
+	pkg_install() {
+		vmove usr/bin
+		vmove usr/share/man
+	}
+}
+
+libcups3-devel_package() {
+	depends="libcups3-${version}_${revision} avahi-libs-devel openssl-devel
+	 zlib-devel"
+	short_desc+=" - development files"
+	pkg_install() {
+		vmove usr/include
+		vmove usr/lib/pkgconfig
+		vmove "usr/lib/*.so"
+	}
+}
