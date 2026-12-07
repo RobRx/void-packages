@@ -1,6 +1,6 @@
 # Template file for 'dnsdist'
 pkgname=dnsdist
-version=2.1.2
+version=2.1.4
 revision=1
 build_style=meson
 build_helper="meson"
@@ -17,7 +17,7 @@ license="GPL-2.0-only"
 homepage="https://dnsdist.org/"
 changelog="https://dnsdist.org/changelog.html"
 distfiles="https://downloads.powerdns.com/releases/${pkgname}-${version}.tar.xz"
-checksum=9fcb469d7a1b5116606f2563761343d1c595523c1fd67808835fa4edc03c24ce
+checksum=9a9d3088716468a885bcf255ee5daf17673cf01ad67d6fa4be1bbab14b4da201
 
 system_accounts="_dnsdist"
 

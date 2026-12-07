@@ -1,19 +1,16 @@
 # Template file for 'mangowc'
 pkgname=mangowc
-version=0.14.4
+version=0.19.11
 revision=1
 conf_files="/etc/mango/config.conf"
 build_style=meson
+configure_args="-Dxwayland=enabled"
 hostmakedepends="pkg-config wayland-devel"
-makedepends="cJSON-devel wlroots0.19-devel pcre2-devel scenefx-devel"
-depends="$(vopt_if xwayland xorg-server-xwayland)"
+makedepends="cJSON-devel wlroots0.20-devel pcre2-devel scenefx-devel pango-devel"
 short_desc="Dwl-based wayland compositor using scenefx"
 maintainer="Emil Miler <em@0x45.cz>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/mangowm/mango"
 changelog="https://github.com/mangowm/mango/releases"
 distfiles="https://github.com/mangowm/mango/archive/refs/tags/${version}.tar.gz"
-checksum=e37e732ff3b0db309fc616cec5ed9699e972f2969f82c1bbc3c5a298168401f8
-
-build_options="xwayland"
-desc_option_xwayland="Enable Xwayland support"
+checksum=fcef5c48404d8e96763079e7c3f723fe2a5860d2e4e9cc682279ea75c094be27

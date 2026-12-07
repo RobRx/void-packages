@@ -1,8 +1,7 @@
 # Template file for 'dbeaver'
 pkgname=dbeaver
-version=26.2.1
+version=26.3.0
 revision=1
-_version=${version//./_}
 # the build downloads binaries linked to glibc
 archs="x86_64 aarch64"
 build_wrksrc="dbeaver"
@@ -13,21 +12,21 @@ maintainer="Arjan Mossel <arjanmossel@gmail.com>"
 license="Apache-2.0"
 homepage="https://dbeaver.io"
 changelog="https://dbeaver.io/news/"
-distfiles="https://github.com/dbeaver/dbeaver/archive/${version}.tar.gz
- https://github.com/dbeaver/dbeaver-common/archive/refs/heads/release_${_version}.tar.gz>dbeaver-common-${version}.tar.gz
- https://github.com/dbeaver/dbeaver-jdbc-libsql/archive/refs/heads/release_${_version}.tar.gz>dbeaver-jdbc-libsql-${version}.tar.gz
- https://github.com/dbeaver/datadam-api/archive/refs/heads/release_${_version}.tar.gz>datadam-api-${version}.tar.gz"
-checksum="ef422d1af682471741e3d66999eeb57a91ca2bc418103c29bc6e9e1702efc321
- 37412204a0d13bcb6f3b5cea26b35922b0c40e2a886636f74bce2e5144ebba37
- 3627f5d0130ecedf08159bb0eb6409614f7b4bb980244aa8c03073450615eeb2
- bcd6af8c91cbe5a1e6610153186e89ada848f98cef02a657c7d7c0d14cc780c2"
+distfiles="https://github.com/dbeaver/dbeaver/archive/refs/tags/${version}.tar.gz
+ https://github.com/dbeaver/dbeaver-common/archive/refs/tags/${version}.tar.gz>dbeaver-common-${version}.tar.gz
+ https://github.com/dbeaver/dbeaver-jdbc-libsql/archive/refs/tags/${version}.tar.gz>dbeaver-jdbc-libsql-${version}.tar.gz
+ https://github.com/dbeaver/datadam-api/archive/refs/tags/${version}.tar.gz>datadam-api-${version}.tar.gz"
+checksum="08c5a246294d179ec13671652ea9affb2b04dcfe58ad2ad99b15cf576830262e
+ 916a235477681f58c02e8c0da18bd92119b5dc03b53d946a29e15d79cf7df638
+ b3633a6dc60b427fc11c36613bd4589e448b82e7696e5fe080bddda12edcbee3
+ 77da9df792fd0303e77921966d20174e691ea450504e866901208d422987c350"
 nopie=true
 
 post_extract() {
 	mv ${wrksrc}/dbeaver-${version} ${wrksrc}/dbeaver
-	mv ${wrksrc}/dbeaver-common-release_${_version} ${wrksrc}/dbeaver-common
-	mv ${wrksrc}/dbeaver-jdbc-libsql-release_${_version} ${wrksrc}/dbeaver-jdbc-libsql
-	mv ${wrksrc}/datadam-api-release_${_version} ${wrksrc}/datadam-api
+	mv ${wrksrc}/dbeaver-common-${version} ${wrksrc}/dbeaver-common
+	mv ${wrksrc}/dbeaver-jdbc-libsql-${version} ${wrksrc}/dbeaver-jdbc-libsql
+	mv ${wrksrc}/datadam-api-${version} ${wrksrc}/datadam-api
 }
 
 do_build() {
