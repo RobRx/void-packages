@@ -1,0 +1,210 @@
+# Template file for 'systemd-udev'
+#
+# Standalone udev from systemd, as a drop-in replacement for eudev.
+# Requires patches/0001-udev-standalone-install.patch (Artix Linux).
+# The Arch device-access-groups patch is intentionally NOT used: Void
+# uses the upstream group names (cdrom, dialout, tape, ...).
+# Structure follows Void's in-tree systemd-boot package (single systemd
+# component built from the upstream tarball; no wrksrc needed, xbps-src
+# renames the extracted systemd-<version> directory automatically).
+#
+# When bumping version: check if the patch still applies (upstream
+# meson.build changes frequently), then update checksum.
+pkgname=systemd-udev
+version=262.2
+revision=1
+build_style=meson
+configure_args="
+ --auto-features=disabled
+ -Dversion-tag=${version}-void
+ -Dmode=release
+ -Dstandalone-udev=true
+ -Dhwdb=true
+ -Dlink-udev-shared=false
+ -Dlink-boot-shared=false
+ -Dblkid=enabled
+ -Dkmod=enabled
+ -Dacl=enabled
+ -Dlibmount=enabled
+ -Dman=enabled
+ -Dhtml=disabled
+ -Dtests=false
+ -Dstandalone-binaries=''
+ -Dsysusers=false
+ -Dtmpfiles=false
+ -Dgshadow=false
+ -Dadm-group=false
+ -Dwheel-group=false
+ -Ddefault-keymap='us'
+ -Dshellprofiledir=no
+ -Ddbus-interfaces-dir=no
+ -Drpmmacrosdir=no
+ -Ddns-servers=''
+ -Dntp-servers=''
+ -Defi=false
+ -Dbootloader=disabled
+ -Dkernel-install=false
+ -Dukify=disabled
+ -Ddefault-dnssec=no
+ -Ddefault-llmnr=no
+ -Ddefault-mdns=no
+ -Dsshconfdir=no
+ -Danalyze=false
+ -Dapparmor=disabled
+ -Daudit=disabled
+ -Dbacklight=false
+ -Dbinfmt=false
+ -Dbpf-framework=disabled
+ -Dbzip2=disabled
+ -Dcoredump=false
+ -Ddbus=disabled
+ -Delfutils=disabled
+ -Denvironment-d=false
+ -Dfdisk=disabled
+ -Dfirstboot=false
+ -Dgcrypt=disabled
+ -Dglib=disabled
+ -Dgnutls=disabled
+ -Dhibernate=false
+ -Dhomed=disabled
+ -Dhostnamed=false
+ -Didn=false
+ -Dima=false
+ -Dimds=disabled
+ -Dimportd=disabled
+ -Dinitrd=false
+ -Dldconfig=false
+ -Dlibcryptsetup=disabled
+ -Dlibcryptsetup-plugins=disabled
+ -Dlibcurl=disabled
+ -Dlibfido2=disabled
+ -Dlibidn2=disabled
+ -Dlocaled=false
+ -Dlogind=false
+ -Dlz4=disabled
+ -Dmachined=false
+ -Dmicrohttpd=disabled
+ -Dmountfsd=false
+ -Dnetworkd=false
+ -Dnspawn=disabled
+ -Dnss-myhostname=false
+ -Dnss-mymachines=disabled
+ -Dnss-resolve=disabled
+ -Dnss-systemd=false
+ -Dnsresourced=false
+ -Doomd=false
+ -Dopenssl=disabled
+ -Dp11kit=disabled
+ -Dpam=disabled
+ -Dpasswdqc=disabled
+ -Dpcre2=disabled
+ -Dpolkit=disabled
+ -Dportabled=false
+ -Dpstore=false
+ -Dpwquality=disabled
+ -Dqrencode=disabled
+ -Dquotacheck=false
+ -Drandomseed=false
+ -Drepart=disabled
+ -Dremote=disabled
+ -Dresolve=false
+ -Drfkill=false
+ -Dseccomp=disabled
+ -Dselinux=disabled
+ -Dsmack=false
+ -Dstoragetm=false
+ -Dsysinstall=false
+ -Dsysupdate=disabled
+ -Dsysext=false
+ -Dtimedated=false
+ -Dtimesyncd=false
+ -Dtpm=false
+ -Dtpm2=disabled
+ -Duserdb=false
+ -Dutmp=false
+ -Dvconsole=false
+ -Dvmspawn=disabled
+ -Dxdg-autostart=false
+ -Dxkbcommon=disabled
+ -Dxenctrl=disabled
+ -Dxz=disabled
+ -Dzlib=disabled
+ -Dzstd=disabled
+ -Dbashcompletiondir=/usr/share/bash-completion/completions
+ -Dzshcompletiondir=/usr/share/zsh/site-functions
+"
+hostmakedepends="pkg-config gperf python3-Jinja2 docbook-xsl libxslt"
+makedepends="acl-devel libblkid-devel libcap-devel libkmod-devel libmount-devel"
+short_desc="Standalone udev device manager from systemd"
+maintainer="RobRx <fzvoyxzlqhbi@posteo.de>"
+license="GPL-2.0-or-later AND LGPL-2.1-or-later"
+homepage="https://systemd.io"
+changelog="https://github.com/systemd/systemd/releases"
+distfiles="https://github.com/systemd/systemd/archive/refs/tags/v${version}.tar.gz"
+checksum=116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f
+conf_files="/etc/udev/udev.conf /etc/udev/iocost.conf"
+
+# Drop-in replacement for eudev (base-system depends on it).
+provides="eudev-${version}_${revision}"
+replaces="eudev>=0"
+
+# Full udev test suite needs the complete systemd build and extra deps.
+make_check=no
+
+post_patch() {
+	vsed -i rules.d/50-udev-default.rules.in -e 's/GROUP="render"/GROUP="video"/'
+}
+
+# Build only the udev-relevant artifacts, not all of systemd.
+make_build_target="udev hwdb libudev src/libudev/libudev.pc
+ src/udev/udev.pc man/libudev.3 man/udev.7 man/udevadm.8 man/hwdb.7
+ man/udev.conf.5 man/iocost.conf.5 man/systemd-hwdb.8"
+
+do_install() {
+	# Only install what was built (install tags from the standalone patch).
+	meson install -C build --destdir "${DESTDIR}" --no-rebuild \
+		--tags udev,udev-devel,hwdb,libudev,libudev-devel
+	# vinstall build/src/shared/libsystemd-shared-262.so 755 usr/lib/systemd
+
+	# Man pages are not covered by the install tags; rename the hwdb page.
+	vman build/man/udev.7
+	vman build/man/udevadm.8
+	vman build/man/udev.conf.5
+	vman build/man/iocost.conf.5
+	vman build/man/hwdb.7
+	vman build/man/systemd-hwdb.8 udev-hwdb.8
+	vman build/man/libudev.3
+
+	vlicense LICENSE.GPL2
+	vlicense LICENSE.LGPL2.1
+
+	# Predictable network interface naming (like Gentoo's systemd-utils
+	# ships); functionally identical to udev's built-in defaults.
+	vinstall network/99-default.link 644 usr/lib/systemd/network
+
+	# runit service, same interface as eudev.
+	vsv udevd
+}
+
+libudev_package() {
+	short_desc+=" - runtime library"
+	provides="eudev-libudev-${version}_${revision}"
+	replaces="eudev-libudev>=0"
+	pkg_install() {
+		vmove "usr/lib/libudev.so.*"
+	}
+}
+
+libudev-devel_package() {
+	short_desc+=" - development files"
+	depends="libudev>=${version}_${revision}"
+	provides="eudev-libudev-devel-${version}_${revision}"
+	replaces="eudev-libudev-devel>=0"
+	pkg_install() {
+		vmove usr/include
+		vmove usr/lib/pkgconfig
+		vmove usr/share/pkgconfig
+		vmove "usr/lib/libudev.so"
+		vmove usr/share/man/man3
+	}
+}
