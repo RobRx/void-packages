@@ -1,6 +1,6 @@
 # Template file for 'terragrunt'
 pkgname=terragrunt
-version=1.2.1
+version=1.2.3
 revision=1
 build_style=go
 go_import_path="github.com/gruntwork-io/terragrunt"
@@ -9,7 +9,7 @@ maintainer="Gabriel M. Dutra <gabriel@dmdutra.io>"
 license="MIT"
 homepage="https://github.com/gruntwork-io/terragrunt"
 distfiles="$homepage/archive/v$version.tar.gz"
-checksum=cbc90a6555abae0eb9ddc728a7728eee48cb18206316595edf8c8b32fcb0e534
+checksum=4f80482960f2ebbde94a0471e8fb0e805046ef31ef2f6c04716502bcef81a180
 make_check=no # Tests requires AWS account
 
 post_install() {
