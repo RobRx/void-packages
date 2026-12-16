@@ -1,6 +1,6 @@
 # Template file for 'variety'
 pkgname=variety
-version=0.9.1
+version=0.9.3
 revision=1
 build_style=python3-module
 pycompile_dirs="usr/share/variety/plugins"
@@ -15,7 +15,7 @@ license="GPL-3.0-only"
 homepage="https://peterlevi.com/variety/"
 changelog="https://raw.githubusercontent.com/varietywalls/variety/master/data/ui/changes.txt"
 distfiles="https://github.com/varietywalls/variety/archive/${version}.tar.gz"
-checksum=438ab21bd83c6143cd8a5ae3b5695a62d290e8f8ce26f31a6e61454c178f32de
+checksum=ffc161b36d991720828a695d3947d9b16438363ec4f87ee062fb1785f9b4bc19
 
 post_install() {
 	vinstall variety.desktop 644 usr/share/applications

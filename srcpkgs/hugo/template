@@ -1,6 +1,6 @@
 # Template file for 'hugo'
 pkgname=hugo
-version=0.169.0
+version=0.172.3
 revision=1
 build_style=go
 build_helper=qemu
@@ -12,7 +12,7 @@ maintainer="Gabriel M. Dutra <gabriel@dmdutra.io>"
 license="Apache-2.0"
 homepage="https://gohugo.io"
 distfiles="https://github.com/gohugoio/hugo/archive/v${version}.tar.gz"
-checksum=47edb66f76f2c3653210bdac09883fa0a232eba2de43a0a6fdea9855e8e542d9
+checksum=5c4da0acdfb8c06b82ffe375e739c50c1f33a4d41ccd2a0dae055bc7b922a156
 
 post_install() {
 	vdoc README.md

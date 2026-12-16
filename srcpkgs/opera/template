@@ -1,6 +1,6 @@
 # Template file for 'opera'
 pkgname=opera
-version=138.0.6044.24
+version=142.0.6098.32
 revision=1
 archs="x86_64 aarch64"
 create_wrksrc=yes
@@ -15,11 +15,11 @@ nostrip=yes
 case "$XBPS_TARGET_MACHINE" in
 x86_64*)
 	distfiles="https://rpm.opera.com/rpm/opera_stable-${version}-linux-release-x64-signed.rpm"
-	checksum=bd39e2337f3d82919c3290d2aeb9c218ad648dde5611b3035146c8a2f05b97f4
+	checksum=b10c400dac0e4d65789299a9df14b47231af5881e14838c325e2648ed47e245e
 	;;
 aarch64*)
 	distfiles="https://rpm.opera.com/rpm/opera_stable-${version}-linux-release-arm64-signed.rpm"
-	checksum=2b5f3cd2ef8117c291653522cf9855a35482526be8f9184cdfbf562de0342517
+	checksum=135927a13948098953253e8b4c1724eb200f36784b80b76a2b3f5d90b5f576f1
 	;;
 *)
 	broken="No distfiles available for this target"

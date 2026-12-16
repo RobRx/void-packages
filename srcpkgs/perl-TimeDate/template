@@ -1,14 +1,15 @@
 # Template file for 'perl-TimeDate'
 pkgname=perl-TimeDate
-version=2.33
-revision=2
+version=2.38
+revision=1
 build_style=perl-module
 hostmakedepends="perl"
-makedepends="${hostmakedepends}"
-depends="${makedepends}"
+makedepends="perl"
+depends="perl"
 short_desc="TimeDate -- Date formating subroutines"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="Artistic-1.0-Perl, GPL-1.0-or-later"
 homepage="https://metacpan.org/release/TimeDate"
-distfiles="${CPAN_SITE}/Date/${pkgname/perl-/}-$version.tar.gz"
-checksum=c0b69c4b039de6f501b0d9f13ec58c86b040c1f7e9b27ef249651c143d605eb2
+changelog="https://raw.githubusercontent.com/cpan-authors/TimeDate/refs/heads/main/Changes"
+distfiles="${CPAN_SITE}/Date/ATOOMIC/TimeDate-${version}.tar.gz"
+checksum=390d13af631d51043492057841d021e4ccc0af96ff806af7472eeabebf68ad4d

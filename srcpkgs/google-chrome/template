@@ -1,6 +1,6 @@
 # Template file for 'google-chrome'
 pkgname=google-chrome
-version=156.0.8078.47
+version=159.0.8154.58
 revision=1
 _channel=stable
 archs="x86_64 aarch64"
@@ -14,11 +14,11 @@ homepage="https://www.google.com/chrome/"
 case "$XBPS_TARGET_MACHINE" in
 x86_64)
 	distfiles="https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-${_channel}_${version}-1_amd64.deb"
-	checksum=6c92cd22e90c6e3e255d782991543fa2091db8614e8536a971a7433a5c4d7ac8
+	checksum=5ab9d93f3a84a2b1d9b5f40ef0561a5f67a242c073988054654f97ba2fa98e9a
 	;;
 aarch64)
 	distfiles="https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-${_channel}_${version}-1_arm64.deb"
-	checksum=5457999eddf9e65fc052a6d344dcaf24772de0061a9bd22baaf99e4043e4598f
+	checksum=389039a64fe60c60471237676876d146d13d8ff2dc1045bc3beb598ea2b3626e
 	;;
 *)
 	broken="No distfiles available for this target"
