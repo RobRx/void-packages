@@ -1,6 +1,6 @@
 # Template file for 'gst-plugins-base1'
 pkgname=gst-plugins-base1
-version=1.28.6
+version=1.28.10
 revision=1
 build_style=meson
 build_helper="gir"
@@ -22,7 +22,7 @@ license="GPL-2.0-or-later, LGPL-2.0-or-later"
 homepage="https://gstreamer.freedesktop.org"
 changelog="https://gstreamer.freedesktop.org/releases/${version%.*}/#${version}"
 distfiles="https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-${version}.tar.xz"
-checksum=0ba699c7c6c66f4ba640be78cb38a24715add9683f3e3a199f5369dc5a4f04ac
+checksum=b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab
 
 build_options="cdparanoia gir libvisual sndio wayland"
 build_options_default="cdparanoia gir wayland"

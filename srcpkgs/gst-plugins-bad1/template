@@ -1,6 +1,6 @@
 # Template file for 'gst-plugins-bad1'
 pkgname=gst-plugins-bad1
-version=1.28.6
+version=1.28.10
 revision=1
 build_helper="gir"
 build_style=meson
@@ -36,7 +36,7 @@ license="GPL-2.0-or-later, LGPL-2.1-or-later"
 homepage="https://gstreamer.freedesktop.org"
 changelog="https://gstreamer.freedesktop.org/releases/${version%.*}/#${version}"
 distfiles="https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-${version}.tar.xz"
-checksum=6636f2c2289ceda52c4aba971338c81e2b5780d3381bd3673c1c116ec87587c3
+checksum=d1f977b31a955f2e4056bf76e4140aedb6514dd4ac6cf827677053b6778b37ae
 
 build_options="gir gme libvpl wayland"
 build_options_default="gir wayland"

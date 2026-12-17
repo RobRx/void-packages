@@ -1,6 +1,6 @@
 # Template file for 'blazesym'
 pkgname=blazesym
-version=0.2.6
+version=0.2.8
 revision=1
 build_wrksrc="capi"
 build_style=cargo
@@ -11,7 +11,7 @@ maintainer="Leah Neukirchen <leah@vuxu.org>"
 license="BSD-3-Clause"
 homepage="https://github.com/libbpf/blazesym"
 distfiles="https://github.com/libbpf/blazesym/archive/refs/tags/v${version}.tar.gz"
-checksum=e065b34182989ff45cca64483cb9165749db65f1acbe8455a776eb0d1a1d6202
+checksum=d3867e0f0bd890be2b66af0c01731f110e98c7b99c043475bda356a6e6ac42aa
 
 do_install() {
 	cd ${wrksrc}

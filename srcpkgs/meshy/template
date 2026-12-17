@@ -1,0 +1,15 @@
+# Template file for 'meshy'
+pkgname=meshy
+version=26.12
+revision=1
+build_style=meson
+hostmakedepends="python3-setuptools gettext glib-devel"
+# makedepends="python3-pyzbar python3-gobject"
+depends="python3-msgpack python3-pycryptodome python3-pyserial python3-segno python3-pyzbar python3-gobject"
+short_desc="GTK4/libadwaita client for MeshCore"
+maintainer="Duncaen <duncaen@voidlinux.org>"
+license="GPL-3.0-or-later"
+homepage="https://meshy-app.org/"
+changelog="https://codeberg.org/sesivany/meshy/releases"
+distfiles="https://codeberg.org/sesivany/meshy/archive/${version}.tar.gz"
+checksum=142040696512aa5f9cecb4c720cff2483f0c0e41a4130bdbcb84da581f6b6671

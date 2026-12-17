@@ -1,15 +1,15 @@
 # Template file for 'topgrade'
 pkgname=topgrade
-version=17.12.2
+version=18.0.0
 revision=1
 build_style=cargo
 build_helper=qemu
 short_desc="Meta upgrade tool for pip, flatpak, your distro and everything else"
-maintainer="tranzystorekk <tranzystorek.io@protonmail.com>"
+maintainer="Orphaned <orphan@voidlinux.org>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/topgrade-rs/topgrade"
 distfiles="https://github.com/topgrade-rs/topgrade/archive/refs/tags/v${version}.tar.gz"
-checksum=9cffc162b7a4e0bc40379bc05eff44f62ce57c3ac13126b2d310068f138488ca
+checksum=402d297a44b72b7d55e095df159386ece843751ff60168e141d839679c1de11e
 
 post_install() {
 	local _topgrade="${DESTDIR}/usr/bin/topgrade"

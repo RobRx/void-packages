@@ -1,7 +1,7 @@
 # Template file for 'liquid-dsp'
 pkgname=liquid-dsp
-version=1.8.2
-revision=2
+version=1.8.4
+revision=1
 build_style=cmake
 build_helper="qemu"
 configure_args="-DBUILD_AUTOTESTS=OFF -DBUILD_BENCHMARKS=OFF"
@@ -12,7 +12,7 @@ license="MIT"
 homepage="http://liquidsdr.org/"
 changelog="https://raw.githubusercontent.com/jgaeddert/liquid-dsp/master/CHANGELOG.md"
 distfiles="https://github.com/jgaeddert/liquid-dsp/archive/v${version}.tar.gz"
-checksum=a0adbc3ec5630d620a55351285573f59948153a14c703fb64b4ad58989bd6e2f
+checksum=c1c790b410df539464d99786b1e7af5fcab1376da0bd8d4763a971528ebcd35c
 
 post_install() {
 	vlicense LICENSE
